@@ -1,0 +1,45 @@
+########################################
+# Prod Environment - Variable Values
+########################################
+
+aws_region   = "us-east-1"
+environment  = "prod"
+project_name = "myproject"
+
+# VPC Configuration
+vpc_cidr = "10.2.0.0/16"
+
+public_subnet_cidrs = [
+  "10.2.1.0/24",
+  "10.2.2.0/24"
+]
+
+private_subnet_cidrs = [
+  "10.2.10.0/24",
+  "10.2.11.0/24"
+]
+
+availability_zones = [
+  "us-east-1a",
+  "us-east-1b"
+]
+
+# VPC Flow Logs — retention in days (90 for prod)
+flow_log_retention_days = 90
+
+# ASG / Compute — prod uses t3.medium with desired 3
+instance_type        = "t3.medium"
+asg_min_size         = 2
+asg_max_size         = 5
+asg_desired_capacity = 3
+
+# ALB Access Logs — set bucket name to your ALB logs bucket
+enable_access_logs = true
+access_logs_bucket = "myproject-alb-access-logs-<ACCOUNT_ID>"
+
+# RDS / Database — multi-AZ ENABLED for prod
+db_instance_class = "db.t3.small"
+db_multi_az       = true
+db_name           = "appdb"
+# db_username — pass via TF_VAR_db_username (use a unique username per environment)
+# db_password — pass via TF_VAR_db_password environment variable

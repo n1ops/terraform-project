@@ -1,0 +1,45 @@
+########################################
+# Staging Environment - Variable Values
+########################################
+
+aws_region   = "us-east-1"
+environment  = "staging"
+project_name = "myproject"
+
+# VPC Configuration
+vpc_cidr = "10.1.0.0/16"
+
+public_subnet_cidrs = [
+  "10.1.1.0/24",
+  "10.1.2.0/24"
+]
+
+private_subnet_cidrs = [
+  "10.1.10.0/24",
+  "10.1.11.0/24"
+]
+
+availability_zones = [
+  "us-east-1a",
+  "us-east-1b"
+]
+
+# VPC Flow Logs — retention in days (default: 14)
+flow_log_retention_days = 14
+
+# ASG Configuration - staging uses t3.small with desired 2
+instance_type        = "t3.small"
+asg_min_size         = 1
+asg_max_size         = 3
+asg_desired_capacity = 2
+
+# ALB Access Logs — set bucket name to your ALB logs bucket
+enable_access_logs = true
+access_logs_bucket = "myproject-alb-access-logs-<ACCOUNT_ID>"
+
+# RDS Configuration - multi-AZ disabled for staging
+db_instance_class = "db.t3.micro"
+db_multi_az       = false
+db_name           = "appdb"
+# db_username — pass via TF_VAR_db_username (use a unique username per environment)
+# db_password — pass via TF_VAR_db_password environment variable

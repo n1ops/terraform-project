@@ -1,0 +1,29 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Sensitive variable files — use .tfvars.example as templates
+*.tfvars
+!*.tfvars.example
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# CLI config
+.terraformrc
+terraform.rc
+
+# Windows NUL device artifact
+nul
+
+# Claude Code local settings
+.claude/
+
+# Security audit working files
+SECURITY_REMEDIATION_PLAN.md
